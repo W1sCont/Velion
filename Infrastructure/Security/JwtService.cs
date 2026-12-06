@@ -1,4 +1,3 @@
-
 using Domain;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
@@ -23,10 +22,17 @@ namespace Infrastructure.Security
             var issuer = _configuration["Jwt:Issuer"];
             var audience = _configuration["Jwt:Audience"];
 
-            if (string.IsNullOrEmpty(secretKey))
-            {
+            if (string.IsNullOrWhiteSpace(secretKey))
                 throw new InvalidOperationException("JWT SecretKey is not configured.");
-            }
+
+            if (string.IsNullOrWhiteSpace(issuer))
+                throw new InvalidOperationException("JWT Issuer is not configured.");
+
+            if (string.IsNullOrWhiteSpace(audience))
+                throw new InvalidOperationException("JWT Audience is not configured.");
+
+            if (Encoding.UTF8.GetByteCount(secretKey) < 32)
+                throw new InvalidOperationException("JWT SecretKey must be at least 32 bytes long.");
 
             var securityKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(secretKey));
