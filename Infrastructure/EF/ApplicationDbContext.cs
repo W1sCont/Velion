@@ -10,6 +10,8 @@ namespace Infrastructure.EF
         public DbSet<MediaContent> MediaContents { get; set; }
         public DbSet<Movie> Movies { get; set; }
         public DbSet<Series> Series { get; set; }
+        public DbSet<Anime> Animes { get; set; }
+        public DbSet<Animation> Animations { get; set; }
         public DbSet<Season> Seasons { get; set; }
         public DbSet<Episode> Episodes { get; set; }
         public DbSet<UserFavorite> UserFavorites { get; set; }
@@ -44,10 +46,15 @@ namespace Infrastructure.EF
 
             modelBuilder.Entity<MediaContent>(
                     e =>
-                    {
-                        e.HasDiscriminator<string>("ContentType").HasValue<Movie>("Movie").HasValue<Series>("Series");
-                        e.Property(x => x.Name).HasMaxLength(256);
-                    });
+                {
+                    e.HasDiscriminator<string>("ContentType")
+                    .HasValue<Movie>("Movie")
+                    .HasValue<Series>("Series")
+                    .HasValue<Animation>("Animation")
+                    .HasValue<Anime>("Anime");
+
+                    e.Property(x => x.Name).HasMaxLength(256);
+                });
 
             modelBuilder.Entity<Season>(
                     e =>

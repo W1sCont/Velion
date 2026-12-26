@@ -2,9 +2,15 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Application.DTO
 {
+    [JsonPolymorphic(TypeDiscriminatorPropertyName = "contentType")]
+    [JsonDerivedType(typeof(MovieDTO), "movie")]
+    [JsonDerivedType(typeof(SeriesDTO), "series")]
+    [JsonDerivedType(typeof(AnimationDTO), "animation")]
+    [JsonDerivedType(typeof(AnimeDTO), "anime")]
     public abstract class MediaContentDTO
     {
         public int Id { get; set; }

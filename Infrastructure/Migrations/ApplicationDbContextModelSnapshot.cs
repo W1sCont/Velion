@@ -17,7 +17,7 @@ namespace Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -258,12 +258,44 @@ namespace Infrastructure.Migrations
                     b.ToTable("WatchHistories");
                 });
 
+            modelBuilder.Entity("Domain.Animation", b =>
+                {
+                    b.HasBaseType("Domain.MediaContent");
+
+                    b.Property<string>("FullVideoUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("MediaContents", t =>
+                        {
+                            t.Property("FullVideoUrl")
+                                .HasColumnName("Animation_FullVideoUrl");
+                        });
+
+                    b.HasDiscriminator().HasValue("Animation");
+                });
+
+            modelBuilder.Entity("Domain.Anime", b =>
+                {
+                    b.HasBaseType("Domain.MediaContent");
+
+                    b.Property<string>("FullVideoUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasDiscriminator().HasValue("Anime");
+                });
+
             modelBuilder.Entity("Domain.Movie", b =>
                 {
                     b.HasBaseType("Domain.MediaContent");
 
                     b.Property<string>("FullVideoUrl")
                         .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("MediaContents", t =>
+                        {
+                            t.Property("FullVideoUrl")
+                                .HasColumnName("Movie_FullVideoUrl");
+                        });
 
                     b.HasDiscriminator().HasValue("Movie");
                 });

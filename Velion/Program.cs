@@ -8,6 +8,9 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Додаємо сервіси CORS
+builder.Services.AddCors();
+
 var jwtSecretKey = builder.Configuration["Jwt:SecretKey"]
     ?? throw new InvalidOperationException("JWT SecretKey is not configured.");
 
@@ -33,6 +36,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+builder.Services.AddVelionServices();
+
 builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<JwtService>();
@@ -47,10 +52,16 @@ if (connection != null)
     builder.Services.AddVelionContext(connection);
 
 // Add services to the container. DI
-
+builder.Services.AddVelionAutoMapper();
+builder.Services.AddVelionServices();
 
 
 var app = builder.Build();
+
+app.UseCors(policyBuilder =>
+    policyBuilder.WithOrigins("https://localhost:7090", "https://localhost:5173", "http://localhost:5173")
+                 .AllowAnyHeader()
+                 .AllowAnyMethod());
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
