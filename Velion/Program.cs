@@ -52,6 +52,7 @@ if (connection != null)
     builder.Services.AddVelionContext(connection);
 
 // Add services to the container. DI
+builder.Services.AddUnitOfWorkService();
 builder.Services.AddVelionAutoMapper();
 builder.Services.AddVelionServices();
 

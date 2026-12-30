@@ -8,6 +8,7 @@ namespace Application.Profiles
     {
         public VelionProfile()
         {
+            // MediaContent mappings
             CreateMap<MediaContent, MediaContentDTO>().ReverseMap();
 
             CreateMap<Movie, MovieDTO>();
@@ -19,11 +20,17 @@ namespace Application.Profiles
                 .Include<Animation, AnimationDTO>()
                 .Include<Anime, AnimeDTO>();
 
-        // Похідні сутності -> похідні DTO
-        CreateMap<Movie, MovieDTO>();
-        CreateMap<Series, SeriesDTO>();
-        CreateMap<Animation, AnimationDTO>();
-        CreateMap<Anime, AnimeDTO>();
+            CreateMap<Movie, MovieDTO>();
+        
+            CreateMap<Series, SeriesDTO>();
+        
+            CreateMap<Animation, AnimationDTO>();
+        
+            CreateMap<Anime, AnimeDTO>();
+
+            // User mappings
+            CreateMap<User, UserDTO>().ReverseMap();
+
         }
     }
 }

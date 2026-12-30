@@ -6,39 +6,41 @@ using AutoMapper;
 
 namespace Infrastructure.Services
 {
-    public class MediaService(IRepository<MediaContent> mediaContentRepository, IMapper mapper)
+    public class MediaService(IUnitOfWork db, IMapper mapper)
     : IMediaContentService
 {
     public async Task AddMediaContentAsync(MediaContentDTO mediaContentDTO)
     {
         var entity = mapper.Map<MediaContent>(mediaContentDTO);
-        await mediaContentRepository.AddAsync(entity);
+        await db.Media.AddAsync(entity);
     }
 
     public async Task UpdateMediaContentAsync(MediaContentDTO mediaContentDTO)
     {
         var entity = mapper.Map<MediaContent>(mediaContentDTO);
-        await mediaContentRepository.UpdateAsync(entity);
-    }
+        db.Media.Update(entity);
+        await db.SaveChangesAsync();
+        }
 
     public async Task DeleteMediaContentAsync(int mediaContentId)
     {
-        var entity = await mediaContentRepository.GetByIdAsync(mediaContentId);
+        var entity = await db.Media.GetByIdAsync(mediaContentId);
         if (entity is not null)
         {
-            await mediaContentRepository.DeleteAsync(entity);
+            db.Media.Delete(entity);
+            await db.SaveChangesAsync();    
         }
     }
 
     public async Task<IEnumerable<MediaContentDTO>> GetAllMediaContentsAsync()
     {
-        var entities = await mediaContentRepository.GetAllAsync();
+        var entities = await db.Media.GetAllAsync();
         return mapper.Map<IEnumerable<MediaContentDTO>>(entities);
     }
 
     public async Task<MediaContentDTO?> GetMediaContentByIdAsync(int mediaContentId)
     {
-        var entity = await mediaContentRepository.GetByIdAsync(mediaContentId);
+        var entity = await db.Media.GetByIdAsync(mediaContentId);
         return entity is not null ? mapper.Map<MediaContentDTO>(entity) : null;
     }
 }
