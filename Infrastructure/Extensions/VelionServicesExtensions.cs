@@ -13,6 +13,7 @@ namespace Infrastructure.Extensions
             services.AddScoped<IMediaContentService, MediaService>();
             services.AddScoped(typeof(IRepository<>), typeof(EFRepository<>));
             services.AddScoped<IMediaContentRepository, MediaContentRepository>();
+            services.AddScoped<IUserService, UserService>();
         }
     }
 }

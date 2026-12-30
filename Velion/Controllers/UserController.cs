@@ -14,6 +14,10 @@ namespace Velion.Controllers
             var user = await userService.LoginAsync(login);
             return user is not null ? Ok(user) : Unauthorized();
         }
+        [HttpGet]
+        public async Task<IActionResult> GetAll() =>
+            Ok(await userService.GetAllUsersAsync());
+
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
